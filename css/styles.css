@@ -1,0 +1,918 @@
+/* ---------- 1. Variables ---------- */
+:root {
+  --c-fons: #f3f5f9;
+  --c-superficie: #ffffff;
+  --c-text: #1b2333;
+  --c-text-suau: #5a6478;
+  --c-vora: #dde2ec;
+  --c-primari: #1f4fd1;
+  --c-primari-fosc: #173c9e;
+  --c-accent: #e2682a;
+  --c-capcalera: #121a2c;
+  --c-ok: #1f8a4c;
+  --c-error: #c8312b;
+  --ombra: 0 1px 2px rgba(18, 26, 44, .06), 0 4px 14px rgba(18, 26, 44, .06);
+  --radi: 10px;
+  --amplada-max: 1080px;
+  --font-titols: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+[data-tema="fosc"] {
+  --c-fons: #0f1522;
+  --c-superficie: #182132;
+  --c-text: #e6eaf2;
+  --c-text-suau: #a3adc2;
+  --c-vora: #2a3549;
+  --c-primari: #6b93ff;
+  --c-primari-fosc: #4f7bf0;
+  --c-capcalera: #0a0f19;
+  --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+[data-tema="fosc"] .boto:not(.boto--secundari),
+[data-tema="fosc"] .boto--secundari:hover,
+[data-tema="fosc"] .nav__enllac.actiu {
+  color: #0b1020;
+}
+
+/* ---------- 2. Base i tipografia ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-fons);
+  color: var(--c-text);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  transition: background-color .25s, color .25s;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--amplada-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titols);
+  line-height: 1.2;
+  margin: 0 0 .6em;
+}
+
+h1 { font-size: 2.6rem; letter-spacing: -.01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+
+a {
+  color: var(--c-primari);
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--c-primari-fosc); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.salt-contingut {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--c-primari);
+  color: #fff;
+  padding: .6rem 1rem;
+  z-index: 100;
+}
+
+.salt-contingut:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ---------- 3. Capçalera i menú ---------- */
+.capcalera {
+  background: var(--c-capcalera);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+}
+
+.capcalera__contingut {
+  max-width: var(--amplada-max);
+  margin: 0 auto;
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-titols);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.nav__llista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: .25rem;
+}
+
+.nav__enllac {
+  display: block;
+  padding: .5rem .85rem;
+  border-radius: 6px;
+  color: #cfd6e4;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: background-color .2s, color .2s;
+}
+
+.nav__enllac:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+.nav__enllac.actiu {
+  background: var(--c-primari);
+  color: #fff;
+}
+
+.boto-icona {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .25);
+  color: #fff;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+}
+
+.boto-menu {
+  width: auto;
+  padding: 0 .85rem;
+  font: 600 .9rem var(--font-text);
+}
+
+.boto-icona:hover { background: rgba(255, 255, 255, .1); }
+
+.boto-menu { display: none; }
+
+/* ---------- 4. Elements comuns ---------- */
+.boto {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: 8px;
+  border: 2px solid var(--c-primari);
+  background: var(--c-primari);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+
+.boto:hover {
+  background: var(--c-primari-fosc);
+  border-color: var(--c-primari-fosc);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.boto--secundari {
+  background: transparent;
+  color: var(--c-primari);
+}
+
+.boto--secundari:hover {
+  background: var(--c-primari);
+  color: #fff;
+}
+
+.capcalera-pagina {
+  margin-bottom: 2rem;
+}
+
+.capcalera-pagina p {
+  color: var(--c-text-suau);
+  max-width: 60ch;
+}
+
+.subtitol-seccio {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 2.75rem;
+}
+
+.subtitol-seccio::before {
+  content: "";
+  width: 6px;
+  height: 1.4rem;
+  border-radius: 3px;
+  background: var(--c-accent);
+}
+
+.targeta {
+  background: var(--c-superficie);
+  border: 1px solid var(--c-vora);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  padding: 1.5rem;
+}
+
+.etiquetes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.etiqueta {
+  padding: .2rem .75rem;
+  border: 1px solid var(--c-vora);
+  border-radius: 999px;
+  background: var(--c-fons);
+  color: var(--c-text-suau);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* ---------- 5. Pàgina INICI ---------- */
+.heroi {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0 1.5rem;
+}
+
+.heroi__text { flex: 1 1 0; }
+
+.heroi__salutacio {
+  color: var(--c-accent);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .9rem;
+  margin-bottom: .5rem;
+}
+
+.heroi__rol {
+  font-size: 1.25rem;
+  color: var(--c-text-suau);
+  margin-bottom: 1.25rem;
+}
+
+.heroi__botons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+.heroi__foto {
+  flex: 0 0 300px;
+  position: relative;
+}
+
+.heroi__foto::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 3px solid var(--c-accent);
+  border-radius: 16px;
+}
+
+.heroi__foto img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: var(--ombra);
+}
+
+.arees {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.area { flex: 1 1 0; }
+
+.area p {
+  color: var(--c-text-suau);
+  margin: 0;
+  font-size: .95rem;
+}
+
+/* ---------- 6. Pàgina SOBRE MI ---------- */
+.intro-sobre {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.intro-sobre__text { flex: 1 1 0; }
+
+.intro-sobre__text p:first-child {
+  font-size: 1.2rem;
+}
+
+.dades-rapides {
+  flex: 0 0 280px;
+  list-style: none;
+  margin: 0;
+  border-left: 4px solid var(--c-accent);
+}
+
+.dades-rapides li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px dashed var(--c-vora);
+  font-size: .95rem;
+}
+
+.dades-rapides li:last-child { border-bottom: 0; }
+
+.dades-rapides span:first-child { color: var(--c-text-suau); }
+.dades-rapides span:last-child { font-weight: 600; text-align: right; }
+
+.linia-temps {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--c-vora);
+}
+
+.fita {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.fita::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 8px);
+  top: 1.6rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-superficie);
+  border: 3px solid var(--c-primari);
+}
+
+.fita--en-curs::before { border-color: var(--c-accent); }
+
+.fita__periode {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--c-primari);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: .25rem;
+}
+
+.fita--en-curs .fita__periode { color: var(--c-accent); }
+
+.fita h3 { margin-bottom: .2rem; }
+
+.fita__centre {
+  color: var(--c-text-suau);
+  font-weight: 600;
+  margin-bottom: .6rem;
+}
+
+.fita p:last-child { margin-bottom: 0; }
+
+.fita__llista {
+  margin: .25rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.taula-embolcall {
+  overflow-x: auto;
+  border-radius: var(--radi);
+  border: 1px solid var(--c-vora);
+  box-shadow: var(--ombra);
+}
+
+.taula {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--c-superficie);
+  font-size: .98rem;
+}
+
+.taula caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: .75rem 1rem;
+  font-size: .85rem;
+  color: var(--c-text-suau);
+  background: var(--c-fons);
+}
+
+.taula th,
+.taula td {
+  padding: .85rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--c-vora);
+}
+
+.taula thead th {
+  background: var(--c-capcalera);
+  color: #fff;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.taula tbody th { font-weight: 700; }
+
+.taula tbody tr:nth-child(even) { background: var(--c-fons); }
+
+.taula tbody tr {
+  transition: background-color .15s;
+}
+
+.taula tbody tr:hover {
+  background: rgba(31, 79, 209, .09);
+}
+
+.nivell {
+  display: inline-block;
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 700;
+  background: rgba(31, 138, 76, .12);
+  color: var(--c-ok);
+}
+
+.nivell--b2 {
+  background: rgba(31, 79, 209, .12);
+  color: var(--c-primari);
+}
+
+.nivell--mitja {
+  background: rgba(226, 104, 42, .14);
+  color: var(--c-accent);
+}
+
+.habilitats { margin-top: 1rem; }
+
+/* ---------- 7. Pàgina PROJECTES ---------- */
+.projectes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.projecte {
+  display: flex;
+  gap: 1.5rem;
+  border-left: 5px solid var(--c-primari);
+}
+
+.projecte__estat {
+  flex: 0 0 110px;
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--c-text-suau);
+  padding-top: .2rem;
+}
+
+.projecte__estat::before {
+  content: "";
+  flex: 0 0 10px;
+  height: 10px;
+  margin-top: .45rem;
+  border-radius: 50%;
+  background: var(--c-ok);
+}
+
+.projecte--en-curs { border-left-color: var(--c-accent); }
+.projecte--en-curs .projecte__estat::before { background: var(--c-accent); }
+
+.projecte__cos { flex: 1 1 0; }
+
+.projecte__cos p { color: var(--c-text-suau); }
+
+.projecte__assignatura {
+  display: block;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--c-primari);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: .3rem;
+}
+
+.projecte__imatge {
+  margin: 1.25rem 0 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--c-vora);
+}
+
+.projecte__imatge img {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .4s;
+}
+
+.projecte__imatge:hover img { transform: scale(1.03); }
+
+.projecte__imatge figcaption {
+  padding: .5rem .85rem;
+  font-size: .85rem;
+  color: var(--c-text-suau);
+  background: var(--c-fons);
+}
+
+/* ---------- 8. Pàgina IMATGES ---------- */
+.galeria {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.galeria__element {
+  flex: 0 0 calc((100% - 2 * 1.25rem) / 3);
+}
+
+.galeria__figura {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radi);
+  overflow: hidden;
+  background: var(--c-vora);
+  box-shadow: var(--ombra);
+}
+
+.galeria__figura img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.galeria__text {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.5rem 1rem .85rem;
+  background: linear-gradient(transparent, rgba(10, 15, 25, .85));
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .3s, transform .3s;
+}
+
+.galeria__figura:hover img {
+  transform: scale(1.06);
+}
+
+.galeria__figura:hover .galeria__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 9. Pàgina CONTACTE ---------- */
+.contacte {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.formulari { flex: 1 1 0; }
+
+.formulari h2 { font-size: 1.35rem; }
+
+.camp { margin-bottom: 1.2rem; }
+
+.camp label {
+  display: block;
+  font-weight: 700;
+  font-size: .95rem;
+  margin-bottom: .35rem;
+}
+
+.obligatori { color: var(--c-error); }
+
+.camp input,
+.camp textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  border: 1.5px solid var(--c-vora);
+  border-radius: 8px;
+  background: var(--c-superficie);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.camp textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.camp input::placeholder,
+.camp textarea::placeholder {
+  color: #8d96a8;
+}
+
+.camp input:focus,
+.camp textarea:focus {
+  outline: none;
+  border-color: var(--c-primari);
+  box-shadow: 0 0 0 3px rgba(31, 79, 209, .2);
+}
+
+.camp input:user-invalid,
+.camp textarea:user-invalid,
+.camp .es-invalid {
+  border-color: var(--c-error);
+  background: rgba(200, 49, 43, .05);
+}
+
+.camp .es-valid {
+  border-color: var(--c-ok);
+}
+
+.ajuda {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .3rem;
+  font-size: .82rem;
+  color: var(--c-text-suau);
+}
+
+.error {
+  min-height: 1.2em;
+  margin-top: .25rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--c-error);
+}
+
+.missatge-resultat {
+  display: none;
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.missatge-resultat.ok {
+  display: block;
+  background: rgba(31, 138, 76, .12);
+  color: var(--c-ok);
+  border: 1px solid rgba(31, 138, 76, .35);
+}
+
+.missatge-resultat.ko {
+  display: block;
+  background: rgba(200, 49, 43, .08);
+  color: var(--c-error);
+  border: 1px solid rgba(200, 49, 43, .3);
+}
+
+.avis-demo {
+  margin-top: 1.25rem;
+  padding: .8rem 1rem;
+  border-left: 4px solid var(--c-accent);
+  background: var(--c-superficie);
+  border-radius: 0 8px 8px 0;
+  font-size: .9rem;
+}
+
+.lateral {
+  flex: 0 0 300px;
+  border-left: 4px solid var(--c-accent);
+}
+
+.lateral h2 { font-size: 1.15rem; }
+
+.lateral ul {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.lateral li {
+  display: flex;
+  gap: .5rem;
+  padding: .4rem 0;
+  word-break: break-word;
+}
+
+.lateral p {
+  font-size: .92rem;
+  color: var(--c-text-suau);
+  margin: 0;
+}
+
+/* ---------- 10. Peu de pàgina ---------- */
+.peu {
+  background: var(--c-capcalera);
+  color: #b9c2d3;
+  font-size: .9rem;
+}
+
+.peu__contingut {
+  max-width: var(--amplada-max);
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.peu p { margin: 0; }
+
+.peu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.peu a { color: #fff; }
+.peu a:hover { color: #c8d6ff; }
+
+/* ---------- 11. Media queries ---------- */
+
+/* Tauleta (fins a 768px) */
+@media (max-width: 768px) {
+  h1 { font-size: 2.1rem; }
+
+  /* 1. El menú passa a ser vertical i desplegable */
+  .boto-menu { display: grid; }
+
+  .nav__llista {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: .5rem 1rem 1rem;
+    background: var(--c-capcalera);
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+
+  .nav__llista.obert { display: flex; }
+
+  .nav__enllac { padding: .75rem 1rem; }
+
+  /* 2. L'inici passa a una sola columna */
+  .heroi {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .heroi__foto { flex-basis: auto; width: 240px; }
+  .heroi__botons { justify-content: center; }
+
+  .arees { flex-direction: column; }
+
+  .intro-sobre { flex-direction: column; }
+  .dades-rapides { flex-basis: auto; width: 100%; }
+
+  /* 3. La galeria passa a 2 columnes */
+  .galeria__element { flex-basis: calc((100% - 1.25rem) / 2); }
+
+  /* 4. El formulari i el bloc lateral s'apilen */
+  .contacte { flex-direction: column; }
+  .lateral { flex-basis: auto; width: 100%; }
+}
+
+/* Mòbil (fins a 480px) */
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.35rem; }
+
+  main { padding: 1.75rem 1rem 2.5rem; }
+
+  .capcalera__contingut { padding: .65rem 1rem; }
+
+  .boto { width: 100%; text-align: center; }
+
+  .galeria__element { flex-basis: 100%; }
+
+  .galeria__text { opacity: 1; transform: none; }
+
+  .projecte { flex-direction: column; gap: .5rem; }
+  .projecte__estat { flex-basis: auto; }
+
+  .taula thead { display: none; }
+
+  .taula tr {
+    display: block;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--c-vora);
+  }
+
+  .taula tbody th,
+  .taula td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .35rem 1rem;
+    border: 0;
+    text-align: right;
+  }
+
+  .taula td::before {
+    content: attr(data-etiqueta);
+    font-weight: 700;
+    color: var(--c-text-suau);
+    text-align: left;
+  }
+
+  .peu__contingut {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Biel Clavé, estudiant del cicle superior d'ASIX.">
+  <meta name="author" content="Biel Clavé">
+  <title>Biel Clavé - Portafoli</title>
+  <!-- Full d'estils extern compartit per totes les pàgines -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Tema clar/fosc i menú mòbil (sense defer: aplica el tema abans de mostrar la pàgina) -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Enllaç ocult per saltar directament al contingut amb el teclat -->
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+
+  <!-- CAPÇALERA I MENÚ (comú a totes les pàgines) -->
+  <header class="capcalera">
+    <div class="capcalera__contingut">
+      <p class="logo">Portafoli Biel Clavé</p>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__llista" id="menu">
+        <li><a class="nav__enllac actiu" href="index.html" aria-current="page">Inici</a></li>
+        <li><a class="nav__enllac" href="sobre-mi.html">Sobre mi</a></li>
+        <li><a class="nav__enllac" href="projectes.html">Projectes</a></li>
+        <li><a class="nav__enllac" href="imatges.html">Imatges</a></li>
+        <li><a class="nav__enllac" href="contacte.html">Contacte</a></li>
+        </ul>
+        <button class="boto-icona boto-tema" type="button" aria-label="Canvia entre tema clar i fosc">☾</button>
+        <button class="boto-icona boto-menu" type="button" aria-controls="menu" aria-expanded="false" >Menú</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main id="contingut">
+
+    <section class="heroi" aria-labelledby="titol-inici">
+      <div class="heroi__text">
+        <p class="heroi__salutacio">Hola, sóc en</p>
+        <h1 id="titol-inici">Biel Clavé</h1>
+        <p class="heroi__rol">Estudiant de CFGS en Administració de Sistemes Informàtics en Xarxa (ASIX)</p>
+        <p>M'agrada entendre com funciona la tecnologia que ens envolta i el gran ventall de possibilitats que aquesta ens pot oferir. En aquest portafoli hi trobaràs qui sóc, què he estudiat i els projectes que he anat fent durant la meva carrera com estudiant.</p>
+        <div class="heroi__botons">
+          <a class="boto" href="projectes.html">Veure projectes</a>
+          <a class="boto boto--secundari" href="contacte.html">Contacta'm</a>
+        </div>
+      </div>
+      <div class="heroi__foto">
+        <img src="imatges/perfil-biel.jpg" alt="Fotografia de Biel Clavé amb camisa blanca" width="600" height="690">
+      </div>
+    </section>
+
+    <section aria-labelledby="titol-arees">
+      <h2 id="titol-arees" class="subtitol-seccio">Què hi trobaràs</h2>
+      <div class="arees">
+        <article class="targeta area">
+          <h3>Sobre mi</h3>
+          <p>Formació, experiència laboral, idiomes i certificacions.</p>
+        </article>
+        <article class="targeta area">
+          <h3>Projectes</h3>
+          <p>Pràctiques de sistemes, ciberseguretat, bases de dades i web.</p>
+        </article>
+        <article class="targeta area">
+          <h3>Imatges</h3>
+          <p>Captures de pantalla dels treballs realitzats.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEU DE PÀGINA (comú a totes les pàgines) -->
+  <footer class="peu">
+    <div class="peu__contingut">
+      <p>© 2026 Biel Clavé · Portfolio personal · M0373 Llenguatge de marques (ASIX)</p>
+      <ul>
+        <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

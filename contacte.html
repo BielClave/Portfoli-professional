@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulari de contacte del portfolio de Biel Clavé.">
+  <meta name="author" content="Biel Clavé">
+  <title>Contacte - Biel Clavé</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js"></script>
+  <script src="js/contacte.js" defer></script>
+</head>
+<body>
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+
+  <!-- CAPÇALERA I MENÚ (comú a totes les pàgines) -->
+  <header class="capcalera">
+    <div class="capcalera__contingut">
+      <p class="logo">Portafoli Biel Clavé</p>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__llista" id="menu">
+        <li><a class="nav__enllac" href="index.html">Inici</a></li>
+        <li><a class="nav__enllac" href="sobre-mi.html">Sobre mi</a></li>
+        <li><a class="nav__enllac" href="projectes.html">Projectes</a></li>
+        <li><a class="nav__enllac" href="imatges.html">Imatges</a></li>
+        <li><a class="nav__enllac actiu" href="contacte.html" aria-current="page">Contacte</a></li>
+        </ul>
+        <button class="boto-icona boto-tema" type="button" aria-label="Canvia entre tema clar i fosc">☾</button>
+        <button class="boto-icona boto-menu" type="button" aria-controls="menu" aria-expanded="false" >Menú</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main id="contingut">
+
+    <header class="capcalera-pagina">
+      <h1>Contacte</h1>
+      <p>Si vols comentar un projecte o proposar una col·laboració, escriu-me!</p>
+    </header>
+
+    <div class="contacte">
+      <section class="formulari" aria-labelledby="titol-formulari">
+        <h2 id="titol-formulari">Envia'm un missatge</h2>
+
+        <form id="formulari-contacte" action="#" method="post" novalidate>
+          <div class="camp">
+            <label for="nom">Nom i cognoms <span class="obligatori" aria-hidden="true">*</span></label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Anna Puig Serra"
+                   required minlength="3" maxlength="60" autocomplete="name"
+                   pattern="[A-Za-zÀ-ÖØ-öø-ÿ·'\- ]{3,60}" aria-describedby="ajuda-nom error-nom">
+            <div class="ajuda" id="ajuda-nom"><span>Entre 3 i 60 caràcters. Només lletres i espais.</span></div>
+            <p class="error" id="error-nom" aria-live="polite"></p>
+          </div>
+
+          <div class="camp">
+            <label for="correu">Adreça electrònica <span class="obligatori" aria-hidden="true">*</span></label>
+            <input type="email" id="correu" name="correu" placeholder="nom@servidor.domini"
+                   required maxlength="80" autocomplete="email"
+                   pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" aria-describedby="ajuda-correu error-correu">
+            <div class="ajuda" id="ajuda-correu"><span>Format: nom@servidor.domini</span></div>
+            <p class="error" id="error-correu" aria-live="polite"></p>
+          </div>
+
+          <div class="camp">
+            <label for="assumpte">Assumpte <span class="obligatori" aria-hidden="true">*</span></label>
+            <input type="text" id="assumpte" name="assumpte" placeholder="Ex: Proposta de col·laboració"
+                   required minlength="5" maxlength="80" aria-describedby="ajuda-assumpte error-assumpte">
+            <div class="ajuda" id="ajuda-assumpte"><span>Entre 5 i 80 caràcters.</span></div>
+            <p class="error" id="error-assumpte" aria-live="polite"></p>
+          </div>
+
+          <div class="camp">
+            <label for="missatge">Missatge <span class="obligatori" aria-hidden="true">*</span></label>
+            <textarea id="missatge" name="missatge" placeholder="Explica'm en què et puc ajudar"
+                      required minlength="20" maxlength="500" aria-describedby="ajuda-missatge error-missatge"></textarea>
+            <div class="ajuda" id="ajuda-missatge"><span>Entre 20 i 500 caràcters.</span><span id="comptador">0/500</span></div>
+            <p class="error" id="error-missatge" aria-live="polite"></p>
+          </div>
+
+          <button class="boto" type="submit">Envia el missatge</button>
+          <p class="missatge-resultat" id="resultat" role="status"></p>
+        </form>
+
+        <p class="avis-demo"><strong>Formulari demostratiu:</strong> les dades es comproven al navegador, però l'enviament real no està configurat i el missatge no s'enviarà a ningú.</p>
+      </section>
+
+      <aside class="targeta lateral" aria-labelledby="titol-altres">
+        <h2 id="titol-altres">Altres vies</h2>
+        <ul>
+          <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- PEU DE PÀGINA (comú a totes les pàgines) -->
+  <footer class="peu">
+    <div class="peu__contingut">
+      <p>© 2026 Biel Clavé · Portfolio personal · M0373 Llenguatge de marques (ASIX)</p>
+      <ul>
+        <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

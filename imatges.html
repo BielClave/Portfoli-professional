@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeria de captures de pantalla dels projectes del cicle ASIX.">
+  <meta name="author" content="Biel Clavé">
+  <title>Imatges - Biel Clavé</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+
+  <!-- CAPÇALERA I MENÚ (comú a totes les pàgines) -->
+  <header class="capcalera">
+    <div class="capcalera__contingut">
+      <p class="logo">Portafoli Biel Clavé</p>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__llista" id="menu">
+        <li><a class="nav__enllac" href="index.html">Inici</a></li>
+        <li><a class="nav__enllac" href="sobre-mi.html">Sobre mi</a></li>
+        <li><a class="nav__enllac" href="projectes.html">Projectes</a></li>
+        <li><a class="nav__enllac actiu" href="imatges.html" aria-current="page">Imatges</a></li>
+        <li><a class="nav__enllac" href="contacte.html">Contacte</a></li>
+        </ul>
+        <button class="boto-icona boto-tema" type="button" aria-label="Canvia entre tema clar i fosc">☾</button>
+        <button class="boto-icona boto-menu" type="button" aria-controls="menu" aria-expanded="false" >Menú</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main id="contingut">
+
+    <header class="capcalera-pagina">
+      <h1>Imatges</h1>
+      <p>Captures de pantalla d'alguns dels projectes fets al cicle.</p>
+    </header>
+
+    <section aria-label="Galeria d'imatges">
+      <ul class="galeria">
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/virtualvox.png" alt="Captura de pantalla: Màquina virtual amb Windows 11" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Màquina virtual amb Windows 11</figcaption>
+          </figure>
+        </li>
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/linux.png" alt="Captura de pantalla: Escriptori de Linux Mint" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Escriptori de Linux Mint</figcaption>
+          </figure>
+        </li>
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/olivella.png" alt="Captura de pantalla: Informe de reconeixement OSINT" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Informe de reconeixement OSINT</figcaption>
+          </figure>
+        </li>
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/mysql.png" alt="Captura de pantalla: Consultes SQL a MySQL" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Instal·lació MySQL</figcaption>
+          </figure>
+        </li>
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/projecte-gelida.jpg" alt="Captura de pantalla: Web de Gelida en HTML i CSS" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Web de Gelida en HTML i CSS</figcaption>
+          </figure>
+        </li>
+        <li class="galeria__element">
+          <figure class="galeria__figura">
+            <img src="imatges/portafoli.png" alt="Captura de pantalla: Codi del portfolio a Visual Studio Code" width="1200" height="800" loading="lazy">
+            <figcaption class="galeria__text">Codi del portfolio a Visual Studio Code</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- PEU DE PÀGINA (comú a totes les pàgines) -->
+  <footer class="peu">
+    <div class="peu__contingut">
+      <p>© 2026 Biel Clavé · Portfolio personal · M0373 Llenguatge de marques (ASIX)</p>
+      <ul>
+        <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

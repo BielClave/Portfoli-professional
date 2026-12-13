@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selecció de projectes i pràctiques del cicle ASIX de Biel Clavé.">
+  <meta name="author" content="Biel Clavé">
+  <title>Projectes - Biel Clavé</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+
+  <!-- CAPÇALERA I MENÚ (comú a totes les pàgines) -->
+  <header class="capcalera">
+    <div class="capcalera__contingut">
+      <p class="logo">Portafoli Biel Clavé</p>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__llista" id="menu">
+        <li><a class="nav__enllac" href="index.html">Inici</a></li>
+        <li><a class="nav__enllac" href="sobre-mi.html">Sobre mi</a></li>
+        <li><a class="nav__enllac actiu" href="projectes.html" aria-current="page">Projectes</a></li>
+        <li><a class="nav__enllac" href="imatges.html">Imatges</a></li>
+        <li><a class="nav__enllac" href="contacte.html">Contacte</a></li>
+        </ul>
+        <button class="boto-icona boto-tema" type="button" aria-label="Canvia entre tema clar i fosc">☾</button>
+        <button class="boto-icona boto-menu" type="button" aria-controls="menu" aria-expanded="false" >Menú</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main id="contingut">
+
+    <header class="capcalera-pagina">
+      <h1>Projectes</h1>
+      <p>Una breu selecció de les pràctiques que he fet durant el cicle.</p>
+    </header>
+
+    <section class="projectes" aria-label="Llista de projectes">
+      <article class="targeta projecte">
+        <p class="projecte__estat">Acabat</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Implantació de sistemes operatius</span>
+          <h2>Sistemes operatius en màquines virtuals</h2>
+          <p>Instal·lació de Windows 11 Pro i Linux Mint en màquines virtuals amb VirtualBox, amb disseny de particions, arrencada dual i configuració bàsica per a una empresa fictícia.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">Windows 11</li>
+            <li class="etiqueta">Linux Mint</li>
+            <li class="etiqueta">VirtualBox</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="targeta projecte">
+        <p class="projecte__estat">Acabat</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Ciberseguretat i hacking ètic</span>
+          <h2>Reconeixement passiu (OSINT)</h2>
+          <p>Recopilació d'informació pública d'una organització sense interactuar amb els seus sistemes, i redacció d'un informe amb les conclusions.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">OSINT</li>
+            <li class="etiqueta">Ciberseguretat</li>
+            <li class="etiqueta">Informe</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="targeta projecte">
+        <p class="projecte__estat">Acabat</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Ciberseguretat i hacking ètic</span>
+          <h2>Anàlisi de riscos amb el Pla Director de Seguretat</h2>
+          <p>Anàlisi de riscos d'una empresa fictícia seguint la metodologia del Pla Director de Seguretat de l'INCIBE, amb proposta de mesures de millora.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">INCIBE</li>
+            <li class="etiqueta">Anàlisi de riscos</li>
+            <li class="etiqueta">Full de càlcul</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="targeta projecte projecte--en-curs">
+        <p class="projecte__estat">En curs</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Gestió de bases de dades</span>
+          <h2>Base de dades relacional</h2>
+          <p>Disseny d'un model relacional i pràctica de consultes SQL per gestionar la informació d'una petita organització.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">SQL</li>
+            <li class="etiqueta">MySQL</li>
+            <li class="etiqueta">Model relacional</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="targeta projecte">
+        <p class="projecte__estat">Acabat</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Llenguatge de marques</span>
+          <h2>Web d'un poble amb HTML i CSS</h2>
+          <p>Lloc web de diverses pàgines amb Flexbox, menú vertical i horitzontal, galeria d'imatges, taules i formulari validat.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">HTML</li>
+            <li class="etiqueta">CSS</li>
+            <li class="etiqueta">Flexbox</li>
+          </ul>
+          <figure class="projecte__imatge">
+            <img src="imatges/projecte-gelida.jpg" alt="Pàgina d'inici de la web de Gelida, amb la capçalera de muntanyes, el menú marró i tres columnes de text i imatge" width="1200" height="609" loading="lazy">
+            <figcaption>Pàgina d'inici de la web de Gelida.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="targeta projecte projecte--en-curs">
+        <p class="projecte__estat">En curs</p>
+        <div class="projecte__cos">
+          <span class="projecte__assignatura">Llenguatge de marques</span>
+          <h2>Aquest portafoli</h2>
+          <p>Lloc web personal de cinc pàgines amb disseny adaptable, tema clar i fosc, galeria d'imatges i formulari validat amb JavaScript, publicat a GitHub.</p>
+          <ul class="etiquetes" aria-label="Tecnologies">
+            <li class="etiqueta">HTML5</li>
+            <li class="etiqueta">CSS3</li>
+            <li class="etiqueta">JavaScript</li>
+            <li class="etiqueta">GitHub Pages</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- PEU DE PÀGINA (comú a totes les pàgines) -->
+  <footer class="peu">
+    <div class="peu__contingut">
+      <p>© 2026 Biel Clavé · Portfolio personal · M0373 Llenguatge de marques (ASIX)</p>
+      <ul>
+        <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

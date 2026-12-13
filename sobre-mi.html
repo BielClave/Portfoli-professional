@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formació, experiència, idiomes i certificacions de Biel Clavé.">
+  <meta name="author" content="Biel Clavé">
+  <title>Sobre mi - Biel Clavé</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+
+  <!-- CAPÇALERA I MENÚ (comú a totes les pàgines) -->
+  <header class="capcalera">
+    <div class="capcalera__contingut">
+      <p class="logo">Portafoli Biel Clavé</p>
+      <nav class="nav" aria-label="Menú principal">
+        <ul class="nav__llista" id="menu">
+        <li><a class="nav__enllac" href="index.html">Inici</a></li>
+        <li><a class="nav__enllac actiu" href="sobre-mi.html" aria-current="page">Sobre mi</a></li>
+        <li><a class="nav__enllac" href="projectes.html">Projectes</a></li>
+        <li><a class="nav__enllac" href="imatges.html">Imatges</a></li>
+        <li><a class="nav__enllac" href="contacte.html">Contacte</a></li>
+        </ul>
+        <button class="boto-icona boto-tema" type="button" aria-label="Canvia entre tema clar i fosc">☾</button>
+        <button class="boto-icona boto-menu" type="button" aria-controls="menu" aria-expanded="false" >Menú</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main id="contingut">
+
+    <header class="capcalera-pagina">
+      <h1>Sobre mi</h1>
+    </header>
+
+    <section class="intro-sobre" aria-label="Presentació">
+      <div class="intro-sobre__text">
+        <p>Sóc una persona disciplinada i amb moltes ganes d'aprendre coses noves. M'apassiona combinar la tecnologia i la ciberseguretat amb el món financer per afrontar nous reptes i trobar solucions pràctiques.</p>
+        <p>El meu objectiu és convertir-me en enginyer informàtic i de software, per posteriorment obtenir el Master en finances d'ESADE i obtenir un perfil molt polivalent i demandat. </p>
+      </div>
+      <ul class="targeta dades-rapides">
+        <li><span>Ubicació</span><span>Catalunya</span></li>
+        <li><span>Estudis</span><span>CFGS ASIX</span></li>
+        <li><span>Idiomes</span><span>CA · ES · EN</span></li>
+        <li><span>Interessos</span><span>Ciberseguretat i finances</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titol-formacio">
+      <h2 id="titol-formacio" class="subtitol-seccio">Formació</h2>
+      <ol class="linia-temps">
+        <li class="fita fita--en-curs">
+          <article class="targeta">
+            <span class="fita__periode">En curs</span>
+            <h3>CFGS Administració de Sistemes Informàtics en Xarxa (ASIX)</h3>
+            <p class="fita__centre">Institut Eugeni d'Ors</p>
+          </article>
+        </li>
+        <li class="fita">
+          <article class="targeta">
+            <span class="fita__periode">Finalitzat</span>
+            <h3>Batxillerat Científic i Tecnològic</h3>
+            <p class="fita__centre">Institut Gelida</p>
+            <p>Treball de recerca: <a href="docs/TREC-Biel-Clave.pdf" target="_blank" rel="noopener"><strong>«Cotxe elèctric: Mobilitat del futur?»</strong></a> (PDF). Estudi sobre la tecnologia, l'impacte ambiental, la normativa i el mercat del vehicle elèctric, amb entrevistes a professionals del sector i una enquesta a 159 persones.</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="titol-experiencia">
+      <h2 id="titol-experiencia" class="subtitol-seccio">Experiència laboral</h2>
+      <ol class="linia-temps">
+        <li class="fita">
+          <article class="targeta">
+            <span class="fita__periode">FINALITZAT (3 mesos)</span>
+            <h3>Auxiliar de caixa i magatzem</h3>
+            <p class="fita__centre">Condis</p>
+            <ul class="fita__llista">
+              <li>Atenció al client i cobrament a caixa.</li>
+              <li>Recepció de mercaderia, reposició i ordre del magatzem.</li>
+              <li>Treball en equip i responsabilitat amb els horaris.</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="titol-idiomes">
+      <h2 id="titol-idiomes" class="subtitol-seccio">Idiomes i certificacions</h2>
+      <div class="taula-embolcall">
+        <table class="taula">
+          <caption>Nivell d'idiomes i competències digitals acreditades.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Competència</th>
+              <th scope="col">Tipus</th>
+              <th scope="col">Nivell</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Català</th>
+              <td data-etiqueta="Tipus">Idioma</td>
+              <td data-etiqueta="Nivell"><span class="nivell">Natiu</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Castellà</th>
+              <td data-etiqueta="Tipus">Idioma</td>
+              <td data-etiqueta="Nivell"><span class="nivell">Natiu</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Anglès</th>
+              <td data-etiqueta="Tipus">Idioma</td>
+              <td data-etiqueta="Nivell"><span class="nivell nivell--b2">B2</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ACTIC</th>
+              <td data-etiqueta="Tipus">Certificat de competències digitals</td>
+              <td data-etiqueta="Nivell"><span class="nivell nivell--mitja">Mitjà</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subtitol-seccio">Eines i tecnologies</h3>
+      <ul class="etiquetes habilitats">
+        <li class="etiqueta">Windows 11</li>
+        <li class="etiqueta">Linux Mint</li>
+        <li class="etiqueta">VirtualBox</li>
+        <li class="etiqueta">MySQL</li>
+        <li class="etiqueta">HTML5</li>
+        <li class="etiqueta">CSS3</li>
+        <li class="etiqueta">JavaScript</li>
+        <li class="etiqueta">Git i GitHub</li>
+        <li class="etiqueta">OSINT</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- PEU DE PÀGINA (comú a totes les pàgines) -->
+  <footer class="peu">
+    <div class="peu__contingut">
+      <p>© 2026 Biel Clavé · Portfolio personal · M0373 Llenguatge de marques (ASIX)</p>
+      <ul>
+        <li><a href="mailto:bielclavegonzalez@gmail.com">bielclavegonzalez@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/biel-clav%C3%A9-gonz%C3%A1lez-3a567241b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
