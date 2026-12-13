@@ -6,7 +6,7 @@ El portfolio presenta qui sóc, la meva formació i experiència, una selecció 
 
 ## Enllaç al lloc publicat
 
-🔗 https://USUARI.github.io/NOM-REPOSITORI/ *(substituir per l'adreça de GitHub Pages)*
+https://bielclave.github.io/Portfoli-professional/
 
 ## Pàgines
 
@@ -28,26 +28,22 @@ portfolio-biel/
 ├── imatges.html
 ├── contacte.html
 ├── css/
-│   └── styles.css        ← full d'estils compartit
+│   └── styles.css
 ├── js/
-│   ├── main.js           ← tema clar/fosc i menú mòbil
-│   └── contacte.js       ← validació del formulari
+│   ├── main.js
+│   └── contacte.js
 ├── imatges/
+│   ├── linux.png
+│   ├── mysql.png
+│   ├── olivella.png
 │   ├── perfil-biel.jpg
+│   ├── portafoli.png
 │   ├── projecte-gelida.jpg
-│   └── galeria/          ← captura-1.jpg … captura-6.jpg
+│   └── virtualvox.js
 ├── docs/
 │   └── TREC-Biel-Clave.pdf
 └── README.md
 ```
-
-## Tecnologies i tècniques
-
-- **HTML5 semàntic**: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `figcaption`.
-- **CSS3** extern amb variables, **Flexbox** (capçalera, inici, projectes, galeria i contacte) i pseudoclasses `:hover`, `:focus`, `:focus-visible` i `:user-invalid`.
-- **Responsive design** amb media queries a 768px (tauleta) i 480px (mòbil).
-- **JavaScript**: menú desplegable, tema clar/fosc amb `localStorage` i validació del formulari.
-
 ## Com veure-ho en local
 
 1. Descarregar o clonar el repositori.
